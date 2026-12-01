@@ -1,4 +1,7 @@
-/* DIYAR | دِيار — Client-side validation for auth forms */
+/* DIYAR | دِيار — Client-side behaviour for auth pages
+   1) Form validation (register + login)  
+   2) Swap animation between login.php and register.php
+   */
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -15,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
         symbol: (value) => /[^A-Za-z0-9]/.test(value),
     };
 
-    // ---------- 2) Helpers ----------
+    // ---------- 2) Shared helpers ----------
     function showError(input, message) {
         const errorBox = document.getElementById(input.id + "-error");
         input.classList.add("is-invalid");
@@ -38,6 +41,54 @@ document.addEventListener("DOMContentLoaded", function () {
         return Object.values(PASSWORD_RULES).every((rule) => rule(value));
     }
 
+    // Shared email check (used by both forms)
+    function checkEmail(input) {
+        const value = input.value.trim();
+        if (value === "") return "الرجاء إدخال البريد الإلكتروني.";
+        if (value.length > 255 || !EMAIL_PATTERN.test(value)) return "صيغة البريد الإلكتروني غير صحيحة.";
+        return "";
+    }
+
+    // Run the validator of one field and show / clear its message
+    function validateField(input, validators) {
+        const message = validators[input.name]();
+        if (message !== "") {
+            showError(input, message);
+            return false;
+        }
+        clearError(input);
+        return true;
+    }
+
+    // Connect a form to its validators: blur, live re-check, and submit
+    function setupForm(form, inputs, validators) {
+        inputs.forEach(function (input) {
+            input.addEventListener("blur", function () {
+                if (input.value !== "") {
+                    validateField(input, validators);
+                }
+            });
+            input.addEventListener("input", function () {
+                if (input.classList.contains("is-invalid")) {
+                    validateField(input, validators);
+                }
+            });
+        });
+
+        form.addEventListener("submit", function (e) {
+            let firstInvalid = null;
+            inputs.forEach(function (input) {
+                if (!validateField(input, validators) && firstInvalid === null) {
+                    firstInvalid = input;
+                }
+            });
+            if (firstInvalid !== null) {
+                e.preventDefault();
+                firstInvalid.focus();
+            }
+        });
+    }
+
     // ---------- 3) Register form ----------
     const registerForm = document.getElementById("register-form");
 
@@ -47,9 +98,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const passwordInput = document.getElementById("password");
         const confirmInput  = document.getElementById("confirm_password");
         const ruleItems     = document.querySelectorAll("#password-rules li");
-        const inputs        = [nameInput, emailInput, passwordInput, confirmInput];
 
-        // Each function returns an error message, or "" when the value is valid
         const validators = {
             name: function () {
                 const value = nameInput.value.trim();
@@ -58,10 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 return "";
             },
             email: function () {
-                const value = emailInput.value.trim();
-                if (value === "") return "الرجاء إدخال البريد الإلكتروني.";
-                if (value.length > 255 || !EMAIL_PATTERN.test(value)) return "صيغة البريد الإلكتروني غير صحيحة.";
-                return "";
+                return checkEmail(emailInput);
             },
             password: function () {
                 const value = passwordInput.value;
@@ -78,16 +124,6 @@ document.addEventListener("DOMContentLoaded", function () {
             },
         };
 
-        function validateField(input) {
-            const message = validators[input.name]();
-            if (message !== "") {
-                showError(input, message);
-                return false;
-            }
-            clearError(input);
-            return true;
-        }
-
         // Live password checklist: tick each rule while the user types
         passwordInput.addEventListener("input", function () {
             const value = passwordInput.value;
@@ -96,35 +132,61 @@ document.addEventListener("DOMContentLoaded", function () {
                 item.classList.toggle("is-met", rule(value));
             });
             if (confirmInput.value !== "") {
-                validateField(confirmInput);
+                validateField(confirmInput, validators);
             }
         });
 
-        // Check a field when the user leaves it, and re-check while fixing an error
-        inputs.forEach(function (input) {
-            input.addEventListener("blur", function () {
-                if (input.value !== "") {
-                    validateField(input);
-                }
-            });
-            input.addEventListener("input", function () {
-                if (input.classList.contains("is-invalid")) {
-                    validateField(input);
-                }
-            });
+        setupForm(registerForm, [nameInput, emailInput, passwordInput, confirmInput], validators);
+    }
+
+    // ---------- 4) Login form ----------
+    const loginForm = document.getElementById("login-form");
+
+    if (loginForm) {
+        const emailInput    = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+
+        const validators = {
+            email: function () {
+                return checkEmail(emailInput);
+            },
+            password: function () {
+                if (passwordInput.value === "") return "الرجاء إدخال كلمة المرور.";
+                return "";
+            },
+        };
+
+        setupForm(loginForm, [emailInput, passwordInput], validators);
+    }
+
+    // ---------- 5) Swap animation when moving between login and register ----------
+    const stage      = document.querySelector(".auth-stage");
+    const switchLink = document.querySelector(".auth-switch-link");
+
+    if (stage && switchLink) {
+        switchLink.addEventListener("click", function (e) {
+            const isDesktop    = window.matchMedia("(min-width: 769px)").matches;
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const newTab       = e.ctrlKey || e.metaKey || e.shiftKey;
+
+            // Phones, reduced motion, or "open in new tab": behave like a normal link
+            if (!isDesktop || reduceMotion || newTab) {
+                return;
+            }
+
+            e.preventDefault();
+            stage.classList.add("is-leaving");          // CSS moves both boxes to the centre
+
+            const target = switchLink.href;
+            setTimeout(function () {
+                window.location.href = target;          // then open the other page
+            }, 450);                                    
         });
 
-        // Final check before sending the form to the server
-        registerForm.addEventListener("submit", function (e) {
-            let firstInvalid = null;
-            inputs.forEach(function (input) {
-                if (!validateField(input) && firstInvalid === null) {
-                    firstInvalid = input;
-                }
-            });
-            if (firstInvalid !== null) {
-                e.preventDefault();
-                firstInvalid.focus();
+        // If the user comes back with the browser's Back button, undo the animation
+        window.addEventListener("pageshow", function (e) {
+            if (e.persisted) {
+                stage.classList.remove("is-leaving");
             }
         });
     }

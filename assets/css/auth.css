@@ -229,9 +229,11 @@
 }
 
 .auth-image img {
+    position: absolute;        
+    inset: 0;                  
     display: block;
     width: 100%;
-    height: 100%;              /* fill the full height of the row = card height */
+    height: 100%;
     object-fit: cover;
     border: 3px solid var(--auth-clay);
     border-radius: 50% 50% 0 0 / 30% 30% 0 0;   /* arch shape */
@@ -321,3 +323,25 @@
     background: #E3EDE5;
     border-color: #C3D6C7;
 }
+
+/* ---------- 13) Swap animation (JS adds .is-leaving before changing page) ---------- */
+@keyframes auth-to-centre-from-right {
+    to { transform: translateX(calc(-50% - var(--auth-gap) / 2)); }
+}
+
+@keyframes auth-to-centre-from-left {
+    to { transform: translateX(calc(50% + var(--auth-gap) / 2)); }
+}
+
+.auth-stage.is-leaving > * {
+    animation-duration: 0.45s;
+    animation-delay: 0s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    animation-fill-mode: forwards;
+}
+
+.auth-stage--register.is-leaving .auth-image,
+.auth-stage--login.is-leaving .auth-card     { animation-name: auth-to-centre-from-right; }
+
+.auth-stage--register.is-leaving .auth-card,
+.auth-stage--login.is-leaving .auth-image    { animation-name: auth-to-centre-from-left; }
