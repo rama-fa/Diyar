@@ -344,4 +344,72 @@
 .auth-stage--login.is-leaving .auth-card     { animation-name: auth-to-centre-from-right; }
 
 .auth-stage--register.is-leaving .auth-card,
-.auth-stage--login.is-leaving .auth-image    { animation-name: auth-to-centre-from-left; }
+.auth-stage--login.is-leaving .auth-image    { animation-name: auth-to-centre-from-left; } 
+
+/* ---------- 14) Profile page ---------- */
+.profile-card {
+    width: 100%;
+    max-width: 520px;
+    animation: auth-fade-up 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
+}
+
+.profile-info {
+    margin: 0 0 24px;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--auth-line);
+}
+
+.profile-row:last-child {
+    border-bottom: none;
+}
+
+.profile-row dt {
+    font-weight: 700;
+    color: var(--auth-clay);
+}
+
+.profile-row dd {
+    margin: 0;
+    overflow-wrap: anywhere;      
+}
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.profile-actions .auth-btn {
+    display: block;
+    margin-top: 0;
+    text-align: center;
+    text-decoration: none;
+}
+
+.auth-btn--outline {
+    color: var(--auth-green);
+    background: transparent;
+    border: 2px solid var(--auth-green);
+}
+
+.auth-btn--outline:hover {
+    color: var(--auth-ivory);
+    background: var(--auth-green);
+}
+
+@media (max-width: 480px) {
+    .profile-actions {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-card {
+        animation: none;
+    }
+}
