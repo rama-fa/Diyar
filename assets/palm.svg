@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DIYAR palm">
+  <path d="M32 29 C30 40 34 50 31 62" fill="none" stroke="#405C46" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#405C46">
+    <path d="M32 28 C25 17 14 14 5 19 C14 18 23 21 32 28Z"/>
+    <path d="M32 28 C39 17 50 14 59 19 C50 18 41 21 32 28Z"/>
+    <path d="M32 28 C22 25 11 29 7 38 C14 32 23 29 32 28Z"/>
+    <path d="M32 28 C42 25 53 29 57 38 C50 32 41 29 32 28Z"/>
+    <path d="M32 28 C29 18 32 9 39 3 C35 11 34 19 32 28Z"/>
+  </g>
+  <g fill="#B87C58">
+    <circle cx="29.5" cy="31.5" r="2"/>
+    <circle cx="34.5" cy="31.5" r="2"/>
+  </g>
+</svg>
