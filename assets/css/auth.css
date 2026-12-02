@@ -1,0 +1,415 @@
+/*  DIYAR | دِيار — Auth pages styling (register / login / profile) */
+
+/* ---------- 1) Colors & page ---------- */
+.auth-page {
+    --auth-green: #405C46;       
+    --auth-green-dark: #2F4734;
+    --auth-sand: #F2E8D8;        
+    --auth-clay: #B87C58;       
+    --auth-ivory: #FFFCF6;      
+    --auth-line: #E3D4BC;
+    --auth-error: #A63D2F;
+    --auth-gap: 56px;
+
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--auth-sand);
+    color: #26382B;
+}
+
+/* ---------- 2) Header (logo only) ---------- */
+.auth-palm {
+    display: block;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 6px;
+}
+
+.auth-brand .auth-palm {
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    align-self: center;
+}
+
+.auth-header {
+    padding: 18px 6%;
+    background: var(--auth-ivory);
+    border-bottom: 3px solid var(--auth-clay);
+}
+
+.auth-brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.auth-brand-ar {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--auth-green);
+}
+
+.auth-brand-en {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--auth-clay);
+}
+
+/* ---------- 3) Layout: form + image side by side ---------- */
+.auth-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 5%;
+}
+
+.auth-stage {
+    width: 100%;
+    max-width: 1040px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--auth-gap);
+    align-items: stretch;      /* both columns get the same height */
+}
+
+.auth-card,
+.auth-image {
+    grid-row: 1;
+}
+
+/* In RTL, grid column 1 is on the RIGHT, column 2 on the LEFT */
+.auth-stage--register .auth-image { grid-column: 1; }   /* image right */
+.auth-stage--register .auth-card  { grid-column: 2; }   /* form left   */
+.auth-stage--login .auth-card     { grid-column: 1; }   /* form right  */
+.auth-stage--login .auth-image    { grid-column: 2; }   /* image left  */
+
+/* ---------- 4) Form card ---------- */
+.auth-card {
+    position: relative;
+    z-index: 1;
+    padding: 40px 36px 28px;
+    background-color: var(--auth-ivory);
+    /* نقشة السدو (SVG tile, repeated) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23B87C58' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M20 2 38 20 20 38 2 20Z'/%3E%3Cpath d='M20 11 29 20 20 29 11 20Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 40px 40px;
+    border: 2px solid var(--auth-line);
+    border-radius: 28px;
+    box-shadow: 0 18px 40px rgba(64, 92, 70, 0.12);
+}
+
+.auth-card h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 3vw, 34px);
+    color: var(--auth-green);
+}
+
+.auth-subtitle {
+    margin: 0 0 24px;
+    color: var(--auth-clay);
+}
+
+/* ---------- 5) Fields ---------- */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--auth-clay);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 16px;
+    color: inherit;
+    background: var(--auth-sand);
+    border: 1.5px solid var(--auth-line);
+    border-radius: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--auth-green);
+    box-shadow: 0 0 0 3px rgba(64, 92, 70, 0.2);
+}
+
+.form-group input.is-invalid {
+    border-color: var(--auth-error);
+}
+
+.field-error {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--auth-error);
+}
+
+.field-error:empty {
+    display: none;
+}
+
+/* Password rules checklist (JS adds .is-met) */
+.password-rules {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    font-size: 13px;
+    color: #7A6B5A;
+}
+
+.password-rules li::before {
+    content: "○";
+    margin-inline-end: 6px;
+}
+
+.password-rules li.is-met {
+    color: var(--auth-green);
+}
+
+.password-rules li.is-met::before {
+    content: "✓";
+}
+
+/* ---------- 6) Button & switch link ---------- */
+.auth-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--auth-ivory);
+    background: var(--auth-green);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.auth-btn:hover  { background: var(--auth-green-dark); }
+.auth-btn:active { transform: scale(0.98); }
+
+.auth-btn:focus-visible,
+.auth-switch-link:focus-visible {
+    outline: 3px solid var(--auth-clay);
+    outline-offset: 3px;
+}
+
+.auth-switch {
+    margin: 18px 0 0;
+    text-align: center;
+    font-size: 15px;
+}
+
+.auth-switch-link {
+    font-weight: 700;
+    color: var(--auth-green);
+}
+
+/* ---------- 7) Arch image ---------- */
+.auth-image {
+    position: relative;
+    z-index: 2;                 /* above the card during the opening animation */
+    margin: 0;
+    min-height: 420px;
+}
+
+.auth-image img {
+    position: absolute;        
+    inset: 0;                  
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 3px solid var(--auth-clay);
+    border-radius: 50% 50% 0 0 / 30% 30% 0 0;   /* arch shape */
+    box-shadow: 0 18px 40px rgba(64, 92, 70, 0.18);
+}
+
+
+/* ---------- 8) Opening animation: both start in the centre, then spread ---------- */
+@keyframes auth-from-right {
+    from { transform: translateX(calc(-50% - var(--auth-gap) / 2)); }
+    to   { transform: translateX(0); }
+}
+
+@keyframes auth-from-left {
+    from { transform: translateX(calc(50% + var(--auth-gap) / 2)); }
+    to   { transform: translateX(0); }
+}
+
+@keyframes auth-fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.auth-stage > * {
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    animation-delay: 0.1s;
+    animation-fill-mode: both;
+}
+
+.auth-stage--register .auth-image,
+.auth-stage--login .auth-card    { animation-name: auth-from-right; }
+
+.auth-stage--register .auth-card,
+.auth-stage--login .auth-image   { animation-name: auth-from-left; }
+
+
+
+/* ---------- 9) Mobile: form only ---------- */
+@media (max-width: 768px) {
+    .auth-stage {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+    }
+
+    .auth-image {
+        display: none;
+    }
+
+    .auth-stage .auth-card {
+        grid-column: 1;
+        padding: 32px 22px 24px;
+        animation-name: auth-fade-up;
+    }
+
+    .password-rules {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- 10) Respect users who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .auth-page .auth-stage > * {
+        animation: none;
+    }
+}
+
+/* ---------- 11) Kufi font for headings only ---------- */
+.auth-card h1,
+.auth-brand-ar {
+    font-family: "Reem Kufi", Tahoma, Arial, sans-serif;
+}
+
+/* ----------12) Message box at the top of the form ---------- */
+.auth-alert {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    font-size: 14px;
+    border-radius: 12px;
+    color: var(--auth-error);
+    background: #F8E3DE;
+    border: 1px solid #EBC2B8;
+}
+
+.auth-alert--success {
+    color: var(--auth-green);
+    background: #E3EDE5;
+    border-color: #C3D6C7;
+}
+
+/* ---------- 13) Swap animation (JS adds .is-leaving before changing page) ---------- */
+@keyframes auth-to-centre-from-right {
+    to { transform: translateX(calc(-50% - var(--auth-gap) / 2)); }
+}
+
+@keyframes auth-to-centre-from-left {
+    to { transform: translateX(calc(50% + var(--auth-gap) / 2)); }
+}
+
+.auth-stage.is-leaving > * {
+    animation-duration: 0.45s;
+    animation-delay: 0s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    animation-fill-mode: forwards;
+}
+
+.auth-stage--register.is-leaving .auth-image,
+.auth-stage--login.is-leaving .auth-card     { animation-name: auth-to-centre-from-right; }
+
+.auth-stage--register.is-leaving .auth-card,
+.auth-stage--login.is-leaving .auth-image    { animation-name: auth-to-centre-from-left; } 
+
+/* ---------- 14) Profile page ---------- */
+.profile-card {
+    width: 100%;
+    max-width: 520px;
+    animation: auth-fade-up 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
+}
+
+.profile-info {
+    margin: 0 0 24px;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--auth-line);
+}
+
+.profile-row:last-child {
+    border-bottom: none;
+}
+
+.profile-row dt {
+    font-weight: 700;
+    color: var(--auth-clay);
+}
+
+.profile-row dd {
+    margin: 0;
+    overflow-wrap: anywhere;      
+}
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.profile-actions .auth-btn {
+    display: block;
+    margin-top: 0;
+    text-align: center;
+    text-decoration: none;
+}
+
+.auth-btn--outline {
+    color: var(--auth-green);
+    background: transparent;
+    border: 2px solid var(--auth-green);
+}
+
+.auth-btn--outline:hover {
+    color: var(--auth-ivory);
+    background: var(--auth-green);
+}
+
+@media (max-width: 480px) {
+    .profile-actions {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-card {
+        animation: none;
+    }
+}
