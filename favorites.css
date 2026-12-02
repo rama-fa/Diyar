@@ -1,0 +1,138 @@
+body {
+    margin: 0;
+    background: #F2E8D8;
+    font-family: Tahoma, Arial, sans-serif;
+    color: #405C46;
+}
+
+.saved-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.saved-container h1 {
+    text-align: center;
+    color: #405C46;
+    font-size: 32px;
+}
+
+.saved-container > p {
+    text-align: center;
+    line-height: 1.8;
+}
+
+.back-link {
+    color: #405C46;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.add-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 16px;
+    margin: 30px 0;
+}
+
+.add-form select,
+.add-form input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.saved-container button {
+    background: #405C46;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.saved-container button:hover {
+    background: #2d4432;
+}
+
+.saved-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.saved-card {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.saved-card:hover {
+    transform: translateY(-5px);
+}
+
+.saved-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.saved-content {
+    padding: 20px;
+}
+
+.saved-content h2 {
+    color: #405C46;
+    font-size: 22px;
+}
+
+.saved-content p {
+    color: #666;
+    line-height: 1.8;
+}
+
+.saved-container .delete-btn {
+    background: #B87C58;
+    width: 100%;
+}
+
+.saved-container .delete-btn:hover {
+    background: #985e40;
+}
+
+.visit-date {
+    background: #F2E8D8;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.empty-message {
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    .saved-container {
+        margin: 10px auto;
+        padding: 15px;
+    }
+
+    .add-form {
+        flex-direction: column;
+    }
+
+    .saved-grid {
+        grid-template-columns: 1fr;
+    }
+}
